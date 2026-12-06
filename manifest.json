@@ -1,0 +1,12 @@
+{
+  "display_name": "酒馆助手脚本急救管理器 (TH Script Rescue)",
+  "loading_order": 999,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "css": "style.css",
+  "author": "ST-User",
+  "version": "1.1.0",
+  "homePage": "https://github.com/你的用户名/st-tavern-helper-rescue",
+  "auto_update": true
+}

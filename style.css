@@ -1,0 +1,331 @@
+/* 独立悬浮急救球：直接挂在页面最顶层，不受拓展栏被隐藏的影响 */
+#th-rescue-fab {
+  position: fixed !important;
+  right: 18px !important;
+  bottom: 18px !important;
+  z-index: 2147483646 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 9px 15px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  background: linear-gradient(135deg, #e03e3e, #9f1b20) !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5) !important;
+  user-select: none !important;
+  visibility: visible !important;
+  opacity: 0.95 !important;
+  pointer-events: auto !important;
+  transition: transform 0.15s ease, opacity 0.15s ease !important;
+}
+
+#th-rescue-fab:hover {
+  transform: translateY(-2px) !important;
+  opacity: 1 !important;
+}
+
+/* 独立弹窗遮罩 */
+#th-rescue-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  background: rgba(0, 0, 0, 0.75) !important;
+  backdrop-filter: blur(4px) !important;
+  display: none;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 16px !important;
+  box-sizing: border-box !important;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  pointer-events: auto !important;
+}
+
+#th-rescue-overlay.open {
+  display: flex !important;
+}
+
+#th-rescue-modal {
+  width: min(940px, 96vw) !important;
+  max-height: 88vh !important;
+  background: #1a1c23 !important;
+  color: #e6e8ef !important;
+  border: 1px solid #353a49 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+#th-rescue-modal * {
+  box-sizing: border-box !important;
+}
+
+.th-rescue-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: #232631;
+  border-bottom: 1px solid #343846;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.th-rescue-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.th-rescue-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #2f3648;
+  color: #9fb3df;
+  font-weight: 500;
+}
+
+.th-rescue-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 18px;
+  background: #1f222c;
+  border-bottom: 1px solid #2e3240;
+  flex-wrap: wrap;
+}
+
+.th-rescue-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.th-rescue-tab {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #3a3f50;
+  background: #272b36;
+  color: #b7bfd4;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.th-rescue-tab.active {
+  background: #3b6ef5;
+  border-color: #5381ff;
+  color: #fff;
+  font-weight: 600;
+}
+
+.th-rescue-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.th-rescue-btn {
+  padding: 6px 11px;
+  border-radius: 6px;
+  border: 1px solid #3e4456;
+  background: #2b303d;
+  color: #e6e8ef;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.th-rescue-btn:hover {
+  background: #383e4f;
+}
+
+.th-rescue-btn-primary {
+  background: #2d6cdf;
+  border-color: #4683f0;
+  color: #fff;
+}
+
+.th-rescue-btn-success {
+  background: #1f8b4c;
+  border-color: #29a35b;
+  color: #fff;
+}
+
+.th-rescue-btn-danger {
+  background: #b82d32;
+  border-color: #d64045;
+  color: #fff;
+}
+
+.th-rescue-search-row {
+  display: flex;
+  gap: 10px;
+  padding: 10px 18px;
+  border-bottom: 1px solid #2c303d;
+  background: #1a1c23;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.th-rescue-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid #3a3f50;
+  background: #12141a;
+  color: #fff;
+  font-size: 13px;
+}
+
+.th-rescue-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.th-rescue-empty {
+  text-align: center;
+  color: #8b93a8;
+  padding: 36px 12px;
+  font-size: 14px;
+}
+
+.th-rescue-item {
+  border: 1px solid #313545;
+  background: #232631;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.th-rescue-item.suspect {
+  border-color: #e04f4b;
+  background: rgba(224, 79, 75, 0.12);
+}
+
+.th-rescue-item.folder {
+  border-left: 3px solid #eab308;
+  background: #20232d;
+}
+
+.th-rescue-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.th-rescue-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+#th-rescue-modal input[type="checkbox"].th-rescue-toggle {
+  appearance: auto !important;
+  -webkit-appearance: checkbox !important;
+  width: 17px !important;
+  height: 17px !important;
+  cursor: pointer !important;
+  accent-color: #3b6ef5 !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+.th-rescue-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: #f2f4fa;
+  word-break: break-all;
+}
+
+.th-rescue-meta {
+  font-size: 11px;
+  color: #8e97ad;
+}
+
+.th-rescue-warn-tag {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #d9383a;
+  color: #fff;
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+.th-rescue-editor {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #3a3f50;
+}
+
+.th-rescue-editor.open {
+  display: flex;
+}
+
+.th-rescue-textarea {
+  width: 100%;
+  min-height: 200px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #3c4254;
+  background: #111318;
+  color: #d4e0ff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.th-rescue-children {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.th-rescue-footer {
+  padding: 10px 18px;
+  background: #20232c;
+  border-top: 1px solid #343846;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #939bb0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.th-rescue-settings-box {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
